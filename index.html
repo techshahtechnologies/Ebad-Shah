@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Shah Technologies | Web, Design, Ads, AI and CCTV Services</title>
+<meta name="description" content="Tech Shah Technologies: web development, graphic design, UI/UX, landing pages, AI creations, 24/7 CCTV remote monitoring, Meta ads, Google ads and social growth.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060d; --panel:#0c0f1e; --ink:#e9edff; --mute:#8d95b8;
+  --cyan:#00f0ff; --pink:#ff2bd6; --lime:#7dff6a;
+  --glow-c:0 0 8px rgba(0,240,255,.8),0 0 28px rgba(0,240,255,.45);
+  --glow-p:0 0 8px rgba(255,43,214,.8),0 0 28px rgba(255,43,214,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Sora',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* custom cursor */
+@media (hover:hover) and (pointer:fine){
+  *{cursor:none!important}
+  .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+  .cur-dot{width:8px;height:8px;background:var(--cyan);box-shadow:var(--glow-c)}
+  .cur-ring{width:38px;height:38px;border:2px solid var(--pink);box-shadow:var(--glow-p);transition:width .2s,height .2s,background .2s,border-color .2s}
+  .cur-ring.hot{width:64px;height:64px;background:rgba(0,240,255,.12);border-color:var(--cyan)}
+}
+@media (hover:none),(pointer:coarse){.cur-dot,.cur-ring{display:none}}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,6,13,.65);border-bottom:1px solid rgba(0,240,255,.15)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--cyan);box-shadow:var(--glow-c)}
+.links{display:flex;gap:26px;font-size:.95rem}
+.links a{color:var(--mute);transition:color .2s,text-shadow .2s}
+.links a:hover{color:var(--cyan);text-shadow:var(--glow-c)}
+@media(max-width:820px){.links{display:none}}
+
+/* neon buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:12px;font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;color:#fff;background:transparent;border:2px solid var(--cyan);box-shadow:var(--glow-c),inset 0 0 14px rgba(0,240,255,.25);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{background:var(--cyan);color:#021014;transform:translateY(-3px) scale(1.03);box-shadow:0 0 14px var(--cyan),0 0 46px rgba(0,240,255,.7)}
+.btn.pink{border-color:var(--pink);box-shadow:var(--glow-p),inset 0 0 14px rgba(255,43,214,.25)}
+.btn.pink:hover{background:var(--pink);color:#fff;box-shadow:0 0 14px var(--pink),0 0 46px rgba(255,43,214,.7)}
+.btn.sm{padding:10px 18px;font-size:.85rem;border-radius:10px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:120px 0 70px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:22px 0 32px;max-width:520px;color:var(--mute);font-size:1.12rem}
+.cta{display:flex;flex-wrap:wrap;gap:16px}
+.stage{perspective:1000px;display:flex;justify-content:center}
+.portrait{position:relative;width:min(380px,80vw);aspect-ratio:1;transform-style:preserve-3d;transition:transform .15s ease-out}
+.portrait .ring{position:absolute;inset:-18px;border-radius:50%;border:2px dashed var(--cyan);box-shadow:var(--glow-c);transform:translateZ(-40px);animation:spin 18s linear infinite}
+.portrait .ring.two{inset:-40px;border:2px solid rgba(255,43,214,.7);border-style:solid;border-left-color:transparent;border-right-color:transparent;box-shadow:var(--glow-p);animation-duration:11s;animation-direction:reverse}
+.portrait img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #fff2;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(0,240,255,.35);transform:translateZ(60px)}
+.chip{position:absolute;padding:8px 14px;border-radius:999px;font-size:.8rem;font-family:'Sora';font-weight:600;background:rgba(12,15,30,.85);border:1px solid var(--cyan);box-shadow:var(--glow-c);transform:translateZ(110px)}
+.chip.a{top:6%;left:-10%}.chip.b{bottom:12%;right:-12%;border-color:var(--pink);box-shadow:var(--glow-p)}
+@keyframes spin{to{rotate:360deg}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;padding-top:110px}.hero p{margin-inline:auto}.cta{justify-content:center}.chip.a{left:0}.chip.b{right:0}}
+
+/* service wheel */
+.wheelbox{width:min(540px,90vw);animation:float 6s ease-in-out infinite}
+.wheel{position:relative;aspect-ratio:1;border-radius:50%;transform-style:preserve-3d;transition:transform .15s ease-out}
+.halo{position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(var(--cyan),transparent 25%,var(--pink),transparent 55%,var(--cyan));filter:blur(10px);opacity:.85;animation:spin 8s linear infinite}
+.wimg{position:relative;display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 70px rgba(0,240,255,.35);animation:glow 3s ease-in-out infinite}
+#sectors{position:absolute;inset:0;width:100%;height:100%}
+.sector{fill:transparent;stroke:transparent;stroke-width:5;transition:fill .25s,stroke .25s}
+.sector:hover,.sector:focus-visible,.sector.auto{fill:rgba(0,240,255,.2);stroke:#00f0ff;filter:drop-shadow(0 0 10px #00f0ff)}
+.hint{text-align:center;margin-top:20px;color:var(--cyan);font-family:'Sora',sans-serif;font-size:.9rem;text-shadow:var(--glow-c);min-height:1.7em}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes glow{50%{box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 110px rgba(255,43,214,.45)}}
+
+/* sections */
+section{padding:90px 0}
+.title{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--mute);max-width:560px;margin-bottom:46px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;perspective:1200px}
+.card{position:relative;padding:30px 26px;border-radius:18px;background:linear-gradient(160deg,rgba(18,22,44,.95),rgba(9,11,24,.95));border:1px solid rgba(0,240,255,.22);transform-style:preserve-3d;transition:transform .15s ease-out,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,240,255,.25),0 24px 60px rgba(0,0,0,.6)}
+.icon{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;background:rgba(0,240,255,.08);border:1px solid var(--cyan);box-shadow:var(--glow-c);transform:translateZ(50px)}
+.card:nth-child(even) .icon{background:rgba(255,43,214,.08);border-color:var(--pink);box-shadow:var(--glow-p)}
+.icon svg{width:30px;height:30px;fill:none;stroke:var(--cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card:nth-child(even) .icon svg{stroke:var(--pink)}
+.card h3{font-size:1.2rem;margin-bottom:8px;transform:translateZ(30px)}
+.card p{color:var(--mute);font-size:.98rem;margin-bottom:22px;flex:1;transform:translateZ(20px)}
+.card .btn{align-self:flex-start;transform:translateZ(40px)}
+.card .btn:hover{transform:translateZ(40px) translateY(-3px) scale(1.03)}
+
+/* why + contact */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.why div{padding:22px;border-left:3px solid var(--pink);background:rgba(255,255,255,.03);border-radius:0 14px 14px 0}
+.why h3{font-size:1.05rem;margin-bottom:6px}
+.why p{color:var(--mute);font-size:.95rem}
+.contact{text-align:center;padding:60px 28px;border-radius:26px;border:1px solid var(--cyan);background:radial-gradient(circle at 50% 0%,rgba(0,240,255,.16),transparent 60%),var(--panel);box-shadow:var(--glow-c)}
+.contact p{color:var(--mute);margin:12px auto 28px;max-width:520px}
+.info{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:center;margin-top:30px;color:var(--ink)}
+.info a:hover{color:var(--cyan);text-shadow:var(--glow-c)}
+footer{padding:34px 0 90px;text-align:center;color:var(--mute);font-size:.9rem;border-top:1px solid rgba(255,255,255,.06)}
+
+/* floating whatsapp */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 0 12px #25d366,0 0 40px rgba(37,211,102,.7);animation:pulse 2.2s infinite}
+.wa svg{width:32px;height:32px;fill:#fff}
+@keyframes pulse{50%{box-shadow:0 0 20px #25d366,0 0 66px rgba(37,211,102,.9)}}
+
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="cur-dot"></div><div class="cur-ring"></div>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand"><img src="logo.png" alt="Tech Shah Technologies logo">Tech Shah Technologies</a>
+    <div class="links"><a href="#services">Services</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
+    <a class="btn sm pink wa-link" href="#" data-msg="Hello Tech Shah Technologies, I have an inquiry.">Contact us</a>
+  </nav>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>We build the <span class="grad">digital side</span> of your business.</h1>
+      <p>Websites, designs, ads, AI content and 24/7 CCTV monitoring from one team. Tell us what you need and we reply on WhatsApp.</p>
+      <div class="cta">
+        <a class="btn wa-link" href="#" data-msg="Hello Tech Shah Technologies, I want to start a project.">Start your project</a>
+        <a class="btn pink" href="#services">See services</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="wheelbox">
+        <div class="wheel" id="wheel">
+          <div class="halo"></div>
+          <img class="wimg" src="wheel.jpg" alt="Tech Shah Technologies services: web, AI, ads, UI/UX, CCTV and automation">
+          <svg id="sectors" viewBox="0 0 1254 1254" role="group" aria-label="Choose a service"></svg>
+        </div>
+        <p class="hint" id="hint">Choose a section to message us on WhatsApp</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2 class="title">What we do for you</h2>
+    <p class="sub">Pick a service and message us directly. Every button opens WhatsApp with your request ready to send.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="why">
+    <h2 class="title">Why businesses pick us</h2>
+    <p class="sub">One contact for everything, so nothing gets lost between agencies.</p>
+    <div class="why">
+      <div><h3>One team, every service</h3><p>Design, code, ads and security cameras handled together.</p></div>
+      <div><h3>Fast replies</h3><p>Message us on WhatsApp and talk to a person, not a form.</p></div>
+      <div><h3>Built for growth</h3><p>Sites and ads made to bring in customers, not just look good.</p></div>
+      <div><h3>Always watching</h3><p>CCTV remote monitoring runs day and night, all week.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2 class="title">Ready to talk?</h2>
+      <p>Send us a message about your project, shop or office. We will reply with a plan and a price.</p>
+      <a class="btn wa-link" href="#" data-msg="Hello Tech Shah Technologies, I would like a quote.">Contact us</a>
+      <div class="info">
+        <a class="wa-link" href="#" data-msg="Hello Tech Shah Technologies">Contact us: 0319 9622389</a>
+        <a href="mailto:iitechshah@gmail.com">iitechshah@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; <span id="yr"></span> Tech Shah Technologies. All rights reserved.</footer>
+
+<a class="wa wa-link" href="#" data-msg="Hello Tech Shah Technologies, I have an inquiry." aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.300 10.300 0 0 1-1.600-5.500C5.500 9.800 10.200 5.200 16 5.200s10.500 4.600 10.500 10.300S21.800 25.800 16 25.800zm5.800-7.700c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200s-.8 1-1 1.200c-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.200-1.200 2.800 1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100.8.4 1.400.6 1.900.7.8.3 1.500.2 2.100.1.600-.1 1.900-.8 2.100-1.500.3-.7.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+const NUM="923199622389";
+const services=[
+ ["Web development","Fast, secure, mobile-ready websites and web apps built for your business.","M16 18l6-6-6-6M8 6l-6 6 6 6"],
+ ["Graphic design","Logos, social posts, banners and brand kits that make you look professional.","M12 19l7-7 3 3-7 7zM18 13l-1.500-7.500L2 2l3.500 14.500L13 18zM2 2l7.600 7.600"],
+ ["UI/UX design","Clean app and website screens that are easy to use and easy to love.","M3 3h18v14H3zM8 21h8M12 17v4"],
+ ["Landing pages","One-page sites made to turn visitors into calls, chats and sales.","M4 4h16v16H4zM4 9h16M9 9v11"],
+ ["AI creations","AI images, videos, voiceovers and content made for your brand.","M12 2l2.200 6.800H21l-5.500 4 2.100 6.700L12 15.500 6.400 19.500l2.100-6.700L3 8.800h6.800z"],
+ ["CCTV surveillance","Camera setup with 24/7 remote monitoring so you can watch your place from anywhere.","M2 8l12-4 3 7-12 4zM17 11l5 2v4l-5-2M8 19l2-4"],
+ ["Meta ads","Facebook and Instagram ad campaigns that reach the right people.","M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8a5 5 0 0 1 0 8"],
+ ["Google ads","Search and display ads that put you in front of customers who are ready to buy.","M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5"],
+ ["Social media followers","Grow your followers and reach on your social accounts.","M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800"]
+];
+const waURL=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
+const grid=document.getElementById('grid');
+services.forEach(([n,d,p])=>{
+  const c=document.createElement('article');c.className='card tilt';
+  c.innerHTML=`<div class="icon"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></div><h3>${n}</h3><p>${d}</p><a class="btn sm wa-link" href="#" data-msg="Hello Tech Shah Technologies, I am interested in: ${n}.">Contact us</a>`;
+  grid.appendChild(c);
+});
+document.querySelectorAll('.wa-link').forEach(a=>{
+  a.href=waURL(a.dataset.msg||'Hello Tech Shah Technologies');a.target='_blank';a.rel='noopener';
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* cursor */
+const dot=document.querySelector('.cur-dot'),ring=document.querySelector('.cur-ring');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.addEventListener('mouseover',e=>{ring.classList.toggle('hot',!!e.target.closest('a,button,.card'))});
+
+/* 3D tilt */
+function tilt(el,max){
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg)`;
+  });
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+}
+document.querySelectorAll('.tilt').forEach(c=>tilt(c,14));
+tilt(document.getElementById('wheel'),12);
+
+/* clickable wheel sections */
+const secs=[["Web Design & Development",-30,30],["AI Automation & Creations",30,77],["Meta Ads",77,106],["Google Ads",106,143],["Automation & Digital Services",143,217],["UI/UX Design",217,288],["CCTV Surveillance",288,330]];
+const svg=document.getElementById('sectors'),hint=document.getElementById('hint'),NS='http://www.w3.org/2000/svg',els=[];
+const DEF='Choose a section to message us on WhatsApp';
+const pt=(r,d)=>{const a=d*Math.PI/180;return (627+r*Math.sin(a)).toFixed(1)+' '+(627-r*Math.cos(a)).toFixed(1)};
+secs.forEach(([n,a,b])=>{
+  const R=618,r=272,big=(b-a)>180?1:0;
+  const p=document.createElementNS(NS,'path');
+  p.setAttribute('d',`M${pt(R,a)} A${R} ${R} 0 ${big} 1 ${pt(R,b)} L${pt(r,b)} A${r} ${r} 0 ${big} 0 ${pt(r,a)}Z`);
+  p.setAttribute('class','sector');
+  const l=document.createElementNS(NS,'a');
+  l.setAttribute('href',waURL('Hello Tech Shah Technologies, I am interested in: '+n+'.'));
+  l.setAttribute('target','_blank');l.setAttribute('rel','noopener');l.setAttribute('aria-label',n+' - contact us on WhatsApp');
+  l.addEventListener('mouseenter',()=>hint.textContent=n+' - click to contact us');
+  l.addEventListener('mouseleave',()=>hint.textContent=DEF);
+  l.appendChild(p);svg.appendChild(l);els.push(p);
+});
+let auto=true,ai=0;
+const wl=document.getElementById('wheel');
+wl.addEventListener('mouseenter',()=>{auto=false;els.forEach(x=>x.classList.remove('auto'))});
+wl.addEventListener('mouseleave',()=>{auto=true});
+setInterval(()=>{if(!auto)return;els.forEach(x=>x.classList.remove('auto'));els[ai%els.length].classList.add('auto');hint.textContent=secs[ai%els.length][0];ai++},1800);
+
+/* 3D background: rotating neon wireframe sphere + stars */
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+let W,H;function size(){const d=devicePixelRatio||1;W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);W/=d;H/=d}
+size();addEventListener('resize',size);
+const pts=[];for(let i=0;i<420;i++){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u);pts.push([s*Math.cos(t),u,s*Math.sin(t)])}
+const stars=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.4+.3]);
+let ang=0,px=0,py=0;
+addEventListener('mousemove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{ctx.fillStyle='rgba(180,200,255,.5)';ctx.fillRect(s[0]*W,s[1]*H,s[2],s[2])});
+  ang+=.0035;const R=Math.min(W,H)*.42,cx=W*.5+px*60,cy=H*.5+py*40,ca=Math.cos(ang+px),sa=Math.sin(ang+px),cb=Math.cos(.4+py*.5),sb=Math.sin(.4+py*.5);
+  const P=pts.map(p=>{let x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1]*cb-z*sb;z=p[1]*sb+z*cb;const k=1/(1.8-z*.5);return[cx+x*R*k*1.3,cy+y*R*k*1.3,z]});
+  ctx.lineWidth=.6;
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j+=7){
+    const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],d=dx*dx+dy*dy;
+    if(d<2600){ctx.strokeStyle=`rgba(${P[i][2]>0?'0,240,255':'255,43,214'},${(1-d/2600)*.28})`;ctx.beginPath();ctx.moveTo(P[i][0],P[i][1]);ctx.lineTo(P[j][0],P[j][1]);ctx.stroke()}
+  }
+  P.forEach(p=>{ctx.fillStyle=p[2]>0?'rgba(0,240,255,.85)':'rgba(255,43,214,.5)';ctx.beginPath();ctx.arc(p[0],p[1],p[2]>0?1.8:1.1,0,7);ctx.fill()});
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
